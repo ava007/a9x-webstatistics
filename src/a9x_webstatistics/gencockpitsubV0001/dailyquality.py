@@ -11,7 +11,9 @@ def dailyQuality(d, owndomain, omit, verbosity):
         daycount += 1
         if 'quality' in d['v0001']['days'][k]:
             for sk,sv in d['v0001']['days'][k]['quality'].items():
-                #print('sk: ' + str(sk) + ' sv: ' + str(sv))
+                # check if url is blocked for display:
+                if any(oelm in sk for oelm in omit):  # don not show parts of url 
+                    continue
                 if sk not in tquality:
                     tquality[sk] = {}
                     tquality[sk]['count'] = 1
