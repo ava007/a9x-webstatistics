@@ -12,7 +12,7 @@ def dailyQuality(d, owndomain, omit, verbosity):
         if 'quality' in d['v0001']['days'][k]:
             for sk,sv in d['v0001']['days'][k]['quality'].items():
                 # check if url is blocked for display:
-                if any(oelm in sk for oelm in omit):  # don not show parts of url 
+                if any(oelm in sk for oelm in omit):  # do not show parts of url 
                     continue
                 if sk not in tquality:
                     tquality[sk] = {}
